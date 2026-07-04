@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://vuwdrvaked1a"]
+
+[ext_resource type="Script" uid="uid://cbocqfglmcrwd" path="res://escenas/PowerUps/poweupFuegoAzul/PowerUpFuegoAzul.gd" id="1_exlef"]
+[ext_resource type="Texture2D" uid="uid://du5k5dqw2hbk0" path="res://sprites/poderfuego.png" id="2_874jr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1gakw"]
+atlas = ExtResource("2_874jr")
+region = Rect2(0, 0, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gj27m"]
+atlas = ExtResource("2_874jr")
+region = Rect2(16, 0, 16, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7jeoy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1gakw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gj27m")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1gpjv"]
+size = Vector2(12.030056, 10.72281)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7jeoy"]
+size = Vector2(12.077415, 10.719448)
+
+[node name="PowerUpFuegoAzul" type="CharacterBody2D" unique_id=871711811 node_paths=PackedStringArray("area", "animacion", "area_recoger")]
+collision_layer = 8
+script = ExtResource("1_exlef")
+area = NodePath("Area2D")
+animacion = NodePath("AnimatedSprite2D")
+area_recoger = NodePath("Area2D")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=486642790]
+scale = Vector2(0.75, 0.6666667)
+sprite_frames = SubResource("SpriteFrames_7jeoy")
+animation = &"idle"
+frame_progress = 0.13637657
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=399735689]
+position = Vector2(-0.027917862, 2.638595)
+shape = SubResource("RectangleShape2D_1gpjv")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=359704583]
+collision_layer = 8
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=585248326]
+position = Vector2(-0.051597595, 2.6402757)
+shape = SubResource("RectangleShape2D_7jeoy")

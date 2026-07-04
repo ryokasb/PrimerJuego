@@ -1,0 +1,141 @@
+[gd_scene format=3 uid="uid://dshd84hjcxb68"]
+
+[ext_resource type="Script" uid="uid://d2h2sm4iadmur" path="res://escenas/enemigos/enano/enano.gd" id="1_jpruo"]
+[ext_resource type="Texture2D" uid="uid://brdre52fhpd45" path="res://sprites/enemigos/enemigo_enano.png" id="2_3hoig"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jpruo"]
+atlas = ExtResource("2_3hoig")
+region = Rect2(22, 0, 22, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3hoig"]
+atlas = ExtResource("2_3hoig")
+region = Rect2(0, 23, 22, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j2kit"]
+atlas = ExtResource("2_3hoig")
+region = Rect2(0, 0, 22, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5pk38"]
+atlas = ExtResource("2_3hoig")
+region = Rect2(22, 0, 22, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fgw07"]
+atlas = ExtResource("2_3hoig")
+region = Rect2(44, 0, 22, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_23t34"]
+atlas = ExtResource("2_3hoig")
+region = Rect2(0, 0, 22, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_je8ci"]
+atlas = ExtResource("2_3hoig")
+region = Rect2(22, 23, 22, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o7of6"]
+atlas = ExtResource("2_3hoig")
+region = Rect2(44, 23, 22, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_md7cw"]
+atlas = ExtResource("2_3hoig")
+region = Rect2(72, 23, 18, 23)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1gpjv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jpruo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3hoig")
+}],
+"loop": 1,
+"name": &"correr",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j2kit")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5pk38")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fgw07")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_23t34")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_je8ci")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o7of6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_md7cw")
+}],
+"loop": 1,
+"name": &"muerte",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_si246"]
+size = Vector2(12.38622, 13.948912)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7jeoy"]
+size = Vector2(12.400341, 13.993441)
+
+[node name="Enano" type="CharacterBody2D" unique_id=508163425 node_paths=PackedStringArray("area_zquierda", "area_derecha", "animacion", "zona_daño", "colicion_daño")]
+collision_layer = 16
+script = ExtResource("1_jpruo")
+area_zquierda = NodePath("Vision/izquierda")
+area_derecha = NodePath("Vision/derecha")
+animacion = NodePath("AnimatedSprite2D")
+"zona_daño" = NodePath("ColisionDaño")
+"colicion_daño" = NodePath("ColisionDaño/CollisionShape2D")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1531751566]
+position = Vector2(2.3841858e-07, 4.7683716e-07)
+scale = Vector2(0.68497014, 0.63344973)
+sprite_frames = SubResource("SpriteFrames_1gpjv")
+animation = &"muerte"
+frame_progress = 0.74306554
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1800172868]
+position = Vector2(0.6632447, 0.34826207)
+shape = SubResource("RectangleShape2D_si246")
+
+[node name="Vision" type="Node2D" parent="." unique_id=500776159]
+
+[node name="derecha" type="Area2D" parent="Vision" unique_id=709579244]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Vision/derecha" unique_id=365355653]
+position = Vector2(14.291865, 0.72539425)
+rotation = 0.0018310559
+scale = Vector2(4.6449866, 1)
+polygon = PackedVector2Array(-2.9461448, -0.5847828, 24.461384, -41.877026, 24.994884, 13.898582)
+
+[node name="izquierda" type="Area2D" parent="Vision" unique_id=437680350]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Vision/izquierda" unique_id=921218970]
+position = Vector2(-11.990619, 0.20174038)
+rotation = -3.1283803
+scale = Vector2(4.0464883, 1)
+polygon = PackedVector2Array(-3.1114316, 0.7190989, 25.585226, -16.45339, 25.205688, 36.469757)
+
+[node name="ColisionDaño" type="Area2D" parent="." unique_id=407117406]
+collision_layer = 18
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ColisionDaño" unique_id=1371085076]
+position = Vector2(0.50754046, 0.10449529)
+shape = SubResource("RectangleShape2D_7jeoy")

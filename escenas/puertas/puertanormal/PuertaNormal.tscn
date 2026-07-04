@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cdeib3kac68u0"]
+
+[ext_resource type="Texture2D" uid="uid://dh183k05mvnrj" path="res://sprites/perta.png" id="1_1rjmw"]
+[ext_resource type="Script" uid="uid://bgknxb00xsqyn" path="res://escenas/puertas/puertanormal/puerta_normal.gd" id="1_m63x5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m63x5"]
+
+[node name="PuertaNormal" type="Node2D" unique_id=1503896893 node_paths=PackedStringArray("puerta")]
+script = ExtResource("1_m63x5")
+puerta = NodePath("Area2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1970549822]
+texture = ExtResource("1_1rjmw")
+region_enabled = true
+region_rect = Rect2(8, 1, 23, 31)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=984541599]
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=79795698]
+light_mask = 0
+visibility_layer = 0
+position = Vector2(0, 5)
+shape = SubResource("RectangleShape2D_m63x5")

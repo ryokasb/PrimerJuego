@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://b2e8b2m4m4wa5"]
+
+[ext_resource type="Script" uid="uid://dwsdkmmje2c0j" path="res://escenas/personajes/poderes/fuegoazul/fuego.gd" id="1_vwgdt"]
+[ext_resource type="Texture2D" uid="uid://dre1duw5i5lbv" path="res://sprites/proyectiles/fuego.png" id="2_qhf5q"]
+[ext_resource type="AudioStream" uid="uid://ruadjwl5mmh2" path="res://sonidos/proyectiles/sonidofuegoazul.wav" id="3_qhf5q"]
+[ext_resource type="AudioStream" uid="uid://dqc4f0vnpeh0d" path="res://sonidos/proyectiles/choque.wav" id="4_o27pt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o27pt"]
+atlas = ExtResource("2_qhf5q")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3fxy5"]
+atlas = ExtResource("2_qhf5q")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1gpjv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o27pt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3fxy5")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1gpjv"]
+radius = 4.343225
+
+[node name="Fuego" type="CharacterBody2D" unique_id=1338257627 node_paths=PackedStringArray("animacion", "area", "sonido_lanzar", "sonido_choque")]
+collision_layer = 32
+script = ExtResource("1_vwgdt")
+animacion = NodePath("animacion")
+area = NodePath("Area2D")
+sonido_lanzar = NodePath("sonidos/lanzar")
+sonido_choque = NodePath("sonidos/choque")
+
+[node name="animacion" type="AnimatedSprite2D" parent="." unique_id=1718206840]
+sprite_frames = SubResource("SpriteFrames_1gpjv")
+animation = &"idle"
+frame_progress = 0.47570494
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=87971272]
+position = Vector2(-3.2591305, -0.5547466)
+shape = SubResource("CircleShape2D_1gpjv")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1224670029]
+collision_layer = 32
+collision_mask = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=958231885]
+position = Vector2(-3.2591305, -0.5547466)
+shape = SubResource("CircleShape2D_1gpjv")
+
+[node name="sonidos" type="Node" parent="." unique_id=1521274916]
+
+[node name="lanzar" type="AudioStreamPlayer2D" parent="sonidos" unique_id=1819221125]
+stream = ExtResource("3_qhf5q")
+
+[node name="choque" type="AudioStreamPlayer2D" parent="sonidos" unique_id=1618839105]
+stream = ExtResource("4_o27pt")

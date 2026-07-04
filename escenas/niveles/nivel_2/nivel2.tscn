@@ -1,0 +1,63 @@
+[gd_scene format=4 uid="uid://br28gm1ssrdh3"]
+
+[ext_resource type="Script" uid="uid://bbu8oo6gieb7v" path="res://escenas/niveles/nivel_2/node.gd" id="1_7tfwp"]
+[ext_resource type="PackedScene" uid="uid://cybk12ciydnvp" path="res://escenas/bordes/bordes.tscn" id="1_kamib"]
+[ext_resource type="TileSet" uid="uid://bjfamqwqb0gmh" path="res://tile_sets/mazmorra.tres" id="2_nkyad"]
+[ext_resource type="PackedScene" uid="uid://d3hv774rq4rko" path="res://escenas/puertas/levadisa/PuertaLevadiza.tscn" id="3_43o1u"]
+[ext_resource type="PackedScene" uid="uid://bmk4vgxq1comk" path="res://escenas/personajes/personaje_1.tscn" id="3_d8g4n"]
+[ext_resource type="PackedScene" uid="uid://eh1rqyty2fak" path="res://escenas/trampa/pisofalso/PisoFalso.tscn" id="6_d8g4n"]
+
+[node name="Nivel2" type="Node2D" unique_id=1142004083]
+
+[node name="Node" type="Node" parent="." unique_id=755405976 node_paths=PackedStringArray("spawn")]
+script = ExtResource("1_7tfwp")
+jugador_instancia = ExtResource("3_d8g4n")
+spawn = NodePath("../spawn")
+
+[node name="spawn" type="Node2D" parent="." unique_id=367093037]
+position = Vector2(-189, -93)
+
+[node name="bordes" parent="." unique_id=1682252998 instance=ExtResource("1_kamib")]
+
+[node name="PuertaLevadiza" parent="." unique_id=2004073607 instance=ExtResource("3_43o1u")]
+position = Vector2(132, 92)
+
+[node name="nivel" type="TileMapLayer" parent="." unique_id=546231141]
+tile_map_data = PackedByteArray("AADz//v/AAAAAAAAAAD0//v/AAAAAAAAAAD1//v/AAAAAAAAAAD2//v/AAAAAAAAAAD3//v/AAAAAAAAAAD4//v/AAAAAAAAAAAJAPv/AAAAAAAAAAAKAPv/AAAAAAAAAAALAPv/AAAAAAAAAAAMAPv/AAAAAAAAAAAHAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAKAAAAAAAAAAAAAAALAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAD2/wAAAAAAAAAAAAD1/wAAAAAAAAAAAAD0/wAAAAAAAAAAAADz/wAAAAAAAAAAAAD5/wYAAAACAAEAAAD8/wYAAAACAAEAAAD//wYAAAACAAEAAAACAAYAAAACAAEAAAAFAAYAAAACAAEAAAAIAAEAAAAAAAAAAAAIAAIAAAAAAAAAAAAIAAMAAAAAAAAAAAAIAAQAAAAAAAAAAAA=")
+tile_set = ExtResource("2_nkyad")
+
+[node name="PisoFalso" parent="." unique_id=352597004 instance=ExtResource("6_d8g4n")]
+position = Vector2(-80, -64)
+
+[node name="PisoFalso2" parent="." unique_id=174981971 instance=ExtResource("6_d8g4n")]
+position = Vector2(-40, -64)
+
+[node name="PisoFalso3" parent="." unique_id=837515736 instance=ExtResource("6_d8g4n")]
+position = Vector2(0, -64)
+
+[node name="PisoFalso4" parent="." unique_id=361049420 instance=ExtResource("6_d8g4n")]
+position = Vector2(40, -64)
+
+[node name="PisoFalso5" parent="." unique_id=1282421675 instance=ExtResource("6_d8g4n")]
+position = Vector2(80, -64)
+
+[node name="PisoFalso6" parent="." unique_id=82938755 instance=ExtResource("6_d8g4n")]
+position = Vector2(120, -64)
+
+[node name="PisoFalso7" parent="." unique_id=1992976714 instance=ExtResource("6_d8g4n")]
+position = Vector2(-112, 24)
+
+[node name="PisoFalso8" parent="." unique_id=1828668785 instance=ExtResource("6_d8g4n")]
+position = Vector2(-72, 24)
+
+[node name="PisoFalso9" parent="." unique_id=5454255 instance=ExtResource("6_d8g4n")]
+position = Vector2(-32, 24)
+
+[node name="PisoFalso10" parent="." unique_id=1588279484 instance=ExtResource("6_d8g4n")]
+position = Vector2(8, 24)
+
+[node name="PisoFalso11" parent="." unique_id=702961600 instance=ExtResource("6_d8g4n")]
+position = Vector2(48, 24)
+
+[node name="PisoFalso12" parent="." unique_id=1169685441 instance=ExtResource("6_d8g4n")]
+position = Vector2(88, 24)

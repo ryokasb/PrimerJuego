@@ -1,0 +1,123 @@
+[gd_scene format=3 uid="uid://juvt1omwvsx7"]
+
+[ext_resource type="Script" uid="uid://qodfhdqx1f37" path="res://escenas/enemigos/enemigoprueba/enemigo_1.gd" id="1_gx24k"]
+[ext_resource type="AudioStream" uid="uid://bwsm8jvxe7asw" path="res://sonidos/enemigo/enemigo_golpe.wav" id="2_6m0f0"]
+[ext_resource type="Texture2D" uid="uid://hu5j5po6bty4" path="res://sprites/enemigos/enemigo1.png" id="2_gx24k"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gx24k"]
+atlas = ExtResource("2_gx24k")
+region = Rect2(0, 16, 22, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6m0f0"]
+atlas = ExtResource("2_gx24k")
+region = Rect2(44, 0, 22, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p65ya"]
+atlas = ExtResource("2_gx24k")
+region = Rect2(0, 0, 22, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bejuu"]
+atlas = ExtResource("2_gx24k")
+region = Rect2(22, 0, 22, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dvl72"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gx24k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6m0f0")
+}],
+"loop": 1,
+"name": &"golpe",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p65ya")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bejuu")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7jeoy"]
+size = Vector2(14.007702, 15.108609)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1gpjv"]
+size = Vector2(4.073166, 3.0311947)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6fvdm"]
+size = Vector2(24.898293, 4.347824)
+
+[node name="Enemigo1" type="CharacterBody2D" unique_id=1427918 node_paths=PackedStringArray("area_zquierda", "area_derecha", "area_golpe_I", "area_golpe_D", "sonido_dolor", "hitbox_mano", "animacion", "mano")]
+collision_layer = 16
+script = ExtResource("1_gx24k")
+area_zquierda = NodePath("izquierda")
+area_derecha = NodePath("derecha")
+area_golpe_I = NodePath("Node/areaGolpeI")
+area_golpe_D = NodePath("Node/areagolpeD")
+sonido_dolor = NodePath("AudioStreamPlayer2D")
+hitbox_mano = NodePath("Node/mano/CollisionShape2D")
+animacion = NodePath("AnimatedSprite2D")
+mano = NodePath("Node/mano")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=107054177]
+stream = ExtResource("2_6m0f0")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=69505587]
+position = Vector2(-0.15166473, -0.429554)
+sprite_frames = SubResource("SpriteFrames_dvl72")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1467566412]
+position = Vector2(-0.204319, 0.021010876)
+shape = SubResource("RectangleShape2D_7jeoy")
+
+[node name="izquierda" type="Area2D" parent="." unique_id=855398584]
+collision_layer = 0
+collision_mask = 4
+
+[node name="visionizquierda" type="CollisionPolygon2D" parent="izquierda" unique_id=1230959117]
+position = Vector2(-3.0348058, -1.4491056e-06)
+rotation = 3.1415925
+scale = Vector2(1.619348, 1)
+polygon = PackedVector2Array(1.2135713, -1.1523696e-06, 38, -19.999996, 37.647984, 29.000008)
+
+[node name="derecha" type="Area2D" parent="." unique_id=1619776148]
+collision_layer = 0
+collision_mask = 4
+
+[node name="visionderecha" type="CollisionPolygon2D" parent="derecha" unique_id=1591640805]
+position = Vector2(3.3192713, 0)
+scale = Vector2(1.5966074, 1)
+polygon = PackedVector2Array(0.42635942, 0, 38.006042, -32, 38, 18)
+
+[node name="Node" type="Node2D" parent="." unique_id=492220821]
+
+[node name="mano" type="Area2D" parent="Node" unique_id=936809957]
+collision_layer = 2
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node/mano" unique_id=1618088232]
+position = Vector2(8.836115, -1.9918909)
+shape = SubResource("RectangleShape2D_1gpjv")
+disabled = true
+
+[node name="areaGolpeI" type="Area2D" parent="Node" unique_id=533684435]
+collision_layer = 0
+
+[node name="derecha" type="CollisionShape2D" parent="Node/areaGolpeI" unique_id=269792229]
+position = Vector2(12.475316, -0.0008773804)
+shape = SubResource("RectangleShape2D_6fvdm")
+
+[node name="areagolpeD" type="Area2D" parent="Node" unique_id=1754720554]
+collision_layer = 0
+
+[node name="izquierda" type="CollisionShape2D" parent="Node/areagolpeD" unique_id=385267221]
+position = Vector2(-12.49675, 0.066352844)
+shape = SubResource("RectangleShape2D_6fvdm")

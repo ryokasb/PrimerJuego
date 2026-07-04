@@ -1,0 +1,104 @@
+[gd_scene format=3 uid="uid://pw6gyw8asr34"]
+
+[ext_resource type="Script" uid="uid://ik20s30u7ehc" path="res://escenas/enemigos/slime/slime.gd" id="1_6foqr"]
+[ext_resource type="Texture2D" uid="uid://dd4gtyc0taake" path="res://sprites/enemigos/slime.png" id="2_86vb5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kmd54"]
+atlas = ExtResource("2_86vb5")
+region = Rect2(0, 0, 23, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6foqr"]
+atlas = ExtResource("2_86vb5")
+region = Rect2(23, 0, 23, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_86vb5"]
+atlas = ExtResource("2_86vb5")
+region = Rect2(46, 0, 23, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_61b75"]
+atlas = ExtResource("2_86vb5")
+region = Rect2(23, 0, 23, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oes5b"]
+atlas = ExtResource("2_86vb5")
+region = Rect2(0, 0, 23, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6iu0b"]
+atlas = ExtResource("2_86vb5")
+region = Rect2(69, 0, 23, 14)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7jeoy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kmd54")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6foqr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_86vb5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_61b75")
+}],
+"loop": 1,
+"name": &"avanzar",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oes5b")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6iu0b")
+}],
+"loop": 1,
+"name": &"morir",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1gpjv"]
+size = Vector2(21.118189, 13.9317)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7jeoy"]
+size = Vector2(21.07956, 13.99474)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_si246"]
+size = Vector2(9.960222, 0.945591)
+
+[node name="Slime" type="CharacterBody2D" unique_id=1733165023 node_paths=PackedStringArray("cuerpo", "cabeza", "animacion")]
+collision_layer = 16
+script = ExtResource("1_6foqr")
+cuerpo = NodePath("Cuerpo")
+cabeza = NodePath("Cabeza")
+animacion = NodePath("AnimatedSprite2D")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1257814670]
+sprite_frames = SubResource("SpriteFrames_7jeoy")
+animation = &"avanzar"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=148358512]
+position = Vector2(1.0534639, 0.025219917)
+shape = SubResource("RectangleShape2D_1gpjv")
+
+[node name="Cuerpo" type="Area2D" parent="." unique_id=1635239821]
+collision_layer = 16
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cuerpo" unique_id=847775043]
+position = Vector2(1.0362053, 0.04389)
+shape = SubResource("RectangleShape2D_7jeoy")
+
+[node name="Cabeza" type="Area2D" parent="." unique_id=1586293341]
+collision_layer = 16
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cabeza" unique_id=82652684]
+position = Vector2(0.5827246, -6.4176464)
+shape = SubResource("RectangleShape2D_si246")

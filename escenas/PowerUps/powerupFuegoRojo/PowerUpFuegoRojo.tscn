@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://5bqs1ui3akqd"]
+
+[ext_resource type="Script" uid="uid://c3cfqa1j2qu" path="res://escenas/PowerUps/powerupFuegoRojo/power_up_fuego_rojo.gd" id="1_wgquc"]
+[ext_resource type="Texture2D" uid="uid://7ykb6tqr6c0t" path="res://sprites/poderfuegorojo.png" id="3_ckggk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kachj"]
+atlas = ExtResource("3_ckggk")
+region = Rect2(0, 0, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yldv1"]
+atlas = ExtResource("3_ckggk")
+region = Rect2(16, 0, 16, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7jeoy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kachj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yldv1")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1gpjv"]
+size = Vector2(12.077417, 9.80402)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_si246"]
+size = Vector2(12.172138, 9.756657)
+
+[node name="PowerUpFuegoRojo" type="CharacterBody2D" unique_id=1570258463 node_paths=PackedStringArray("area", "animacion", "area_recoger")]
+collision_layer = 8
+script = ExtResource("1_wgquc")
+area = NodePath("Area2D")
+animacion = NodePath("AnimatedSprite2D")
+area_recoger = NodePath("Area2D")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1890990971]
+position = Vector2(0, -0.36008176)
+scale = Vector2(0.75888044, 0.63665986)
+sprite_frames = SubResource("SpriteFrames_7jeoy")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1463243537]
+position = Vector2(0.028233528, 2.4077857)
+shape = SubResource("RectangleShape2D_1gpjv")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1817068535]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1289070832]
+position = Vector2(0.028232574, 2.4314666)
+shape = SubResource("RectangleShape2D_si246")

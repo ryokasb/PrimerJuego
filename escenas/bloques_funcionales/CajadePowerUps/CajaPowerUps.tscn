@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://dxdlyt2xxmclu"]
+
+[ext_resource type="Script" uid="uid://c0txclxlu6tuq" path="res://escenas/bloques_funcionales/CajadePowerUps/caja_power_ups.gd" id="1_0xtq4"]
+[ext_resource type="Texture2D" uid="uid://ei4brmtolsav" path="res://sprites/cajadepowerups.png" id="1_xw6mi"]
+[ext_resource type="PackedScene" uid="uid://vuwdrvaked1a" path="res://escenas/PowerUps/poweupFuegoAzul/PowerUpFuegoAzul.tscn" id="2_aprix"]
+[ext_resource type="PackedScene" uid="uid://5bqs1ui3akqd" path="res://escenas/PowerUps/powerupFuegoRojo/PowerUpFuegoRojo.tscn" id="2_hqcmn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0xtq4"]
+atlas = ExtResource("1_xw6mi")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0psuh"]
+atlas = ExtResource("1_xw6mi")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7jeoy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0xtq4")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0psuh")
+}],
+"loop": 1,
+"name": &"vacio",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7jeoy"]
+size = Vector2(16, 15.124442)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1gpjv"]
+size = Vector2(16.795685, 0.9609232)
+
+[node name="CajaPowerUps" type="StaticBody2D" unique_id=1040923599 node_paths=PackedStringArray("animacion", "colicion_jugador")]
+script = ExtResource("1_0xtq4")
+animacion = NodePath("AnimatedSprite2D")
+colicion_jugador = NodePath("Area2D")
+power_ups = Array[PackedScene]([ExtResource("2_aprix"), ExtResource("2_hqcmn")])
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1928793055]
+sprite_frames = SubResource("SpriteFrames_7jeoy")
+animation = &"vacio"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1935028472]
+position = Vector2(0, -0.43777966)
+shape = SubResource("RectangleShape2D_7jeoy")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1043180015]
+position = Vector2(8, 0)
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=937342412]
+position = Vector2(-7.9895134, 7.7417836)
+shape = SubResource("RectangleShape2D_1gpjv")

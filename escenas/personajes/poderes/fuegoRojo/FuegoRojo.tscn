@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://b57cw35t1db3t"]
+
+[ext_resource type="Script" uid="uid://53s6wxmae023" path="res://escenas/personajes/poderes/fuegoRojo/fuego_rojo.gd" id="1_7omhc"]
+[ext_resource type="Texture2D" uid="uid://c8o2du1cekxdn" path="res://sprites/proyectiles/fuegoRojo.png" id="2_2057p"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7jeoy"]
+radius = 4.4607387
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1gpjv"]
+radius = 4.488769
+
+[node name="FuegoRojo" type="CharacterBody2D" unique_id=1011199060 node_paths=PackedStringArray("area")]
+collision_layer = 32
+script = ExtResource("1_7omhc")
+area = NodePath("Area2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=190256116]
+scale = Vector2(1.1930802, 1.1964512)
+texture = ExtResource("2_2057p")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1689127758]
+position = Vector2(-0.057308197, 1.9073486e-06)
+shape = SubResource("CircleShape2D_7jeoy")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1457298117]
+collision_layer = 32
+collision_mask = 17
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1074411255]
+shape = SubResource("CircleShape2D_1gpjv")

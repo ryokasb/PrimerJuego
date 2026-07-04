@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://5ed154cx5ele"]
+
+[ext_resource type="Script" uid="uid://y7yyte46k2hy" path="res://autoloads/GameManager/GameManager.gd" id="1_pf3ff"]
+[ext_resource type="PackedScene" uid="uid://bhds274mm6cee" path="res://escenas/niveles/nivel_3/Nivel3.tscn" id="2_3q1cs"]
+[ext_resource type="PackedScene" uid="uid://cpjx33j1jcexi" path="res://escenas/niveles/nivel_1/nivel_1.tscn" id="3_2rsh3"]
+
+[node name="escenaprincipal" type="Node2D" unique_id=1587560800]
+script = ExtResource("1_pf3ff")
+niveles = Array[PackedScene]([ExtResource("2_3q1cs"), ExtResource("3_2rsh3")])

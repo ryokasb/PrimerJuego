@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://clinx05o2yoc8"]
+
+[ext_resource type="Texture2D" uid="uid://47o35pl1b7ou" path="res://sprites/tileset_mazmorra.png" id="1_7ls0y"]
+[ext_resource type="Script" uid="uid://gnhaqph1w0ji" path="res://escenas/trampa/trampa.gd" id="1_fvinj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7jeoy"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1gpjv"]
+size = Vector2(16, 1)
+
+[node name="trampa" type="RigidBody2D" unique_id=1322436458 node_paths=PackedStringArray("raycast")]
+collision_mask = 5
+lock_rotation = true
+freeze = true
+script = ExtResource("1_fvinj")
+raycast = NodePath("RayCast2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=571127615]
+texture = ExtResource("1_7ls0y")
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1398093606]
+shape = SubResource("RectangleShape2D_7jeoy")
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=975303593]
+target_position = Vector2(-1, 250)
+collision_mask = 4
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1585361403]
+collision_layer = 64
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=417037550]
+position = Vector2(0, 7.5)
+shape = SubResource("RectangleShape2D_1gpjv")

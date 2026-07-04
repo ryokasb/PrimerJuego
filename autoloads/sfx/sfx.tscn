@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dyg5x5b733vqc"]
+
+[ext_resource type="Script" uid="uid://crwtisc0ngjhs" path="res://autoloads/sfx/sfx.gd" id="1_5bm6h"]
+
+[node name="Sfx" type="Node2D" unique_id=130104911]
+script = ExtResource("1_5bm6h")
+
+[node name="Player1" type="AudioStreamPlayer" parent="." unique_id=1358778407]
+bus = &"sfx"
+
+[node name="Player2" type="AudioStreamPlayer" parent="." unique_id=734370460]
+bus = &"sfx"
+
+[node name="Player3" type="AudioStreamPlayer" parent="." unique_id=621206831]
+bus = &"sfx"
+
+[node name="Player4" type="AudioStreamPlayer" parent="." unique_id=1656600588]
+bus = &"sfx"
+
+[node name="Player5" type="AudioStreamPlayer" parent="." unique_id=258546730]
+bus = &"sfx"
+
+[node name="Player6" type="AudioStreamPlayer" parent="." unique_id=2026435754]
+bus = &"sfx"

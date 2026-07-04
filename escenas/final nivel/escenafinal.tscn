@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bjw1q8v2vvyj3"]
+
+[node name="Escenafinal" type="Node2D" unique_id=1891873192]
+
+[node name="Label" type="Label" parent="." unique_id=2141218216]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "coño e la madre pasaste todoo"

@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://drx57rbk6k62b"]
+
+[ext_resource type="Texture2D" uid="uid://dp5lyki44ligi" path="res://escenas/menu/principal_inicio/atlas/menu_atlas_texture.tres" id="1_rrl2u"]
+[ext_resource type="Texture2D" uid="uid://dodreukdyry8x" path="res://escenas/menu/principal_inicio/atlas/menu_botones.png" id="2_rxuw2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qb828"]
+atlas = ExtResource("2_rxuw2")
+region = Rect2(5, 7, 28, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gasi8"]
+atlas = ExtResource("2_rxuw2")
+region = Rect2(36, 6, 30, 14)
+
+[node name="MenuPrincipal" type="Node2D" unique_id=1807364220]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1444437946]
+offset_right = 320.0
+offset_bottom = 320.0
+texture = ExtResource("1_rrl2u")
+
+[node name="jugar" type="TextureButton" parent="TextureRect" unique_id=1447153718]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.025
+anchor_right = 0.05
+anchor_bottom = 0.025
+offset_left = 64.0
+offset_top = 64.0
+offset_right = 248.0
+offset_bottom = 128.0
+texture_normal = SubResource("AtlasTexture_qb828")
+texture_pressed = SubResource("AtlasTexture_gasi8")
+stretch_mode = 0
+metadata/_edit_use_anchors_ = true

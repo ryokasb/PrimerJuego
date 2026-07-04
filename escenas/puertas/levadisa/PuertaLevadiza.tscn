@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://d3hv774rq4rko"]
+
+[ext_resource type="Script" uid="uid://dq5t71xleyccw" path="res://escenas/puertas/levadisa/puerta_levadiza.gd" id="1_66tng"]
+[ext_resource type="Texture2D" uid="uid://47o35pl1b7ou" path="res://sprites/tileset_mazmorra.png" id="1_rad67"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_66tng"]
+size = Vector2(8, 40)
+
+[node name="PuertaLevadiza" type="Node2D" unique_id=2004073607 node_paths=PackedStringArray("area_2d")]
+script = ExtResource("1_66tng")
+area_2d = NodePath("")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1881243299]
+texture = ExtResource("1_rad67")
+region_enabled = true
+region_rect = Rect2(0, 0, 8, 40)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=399537933]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1880511866]
+shape = SubResource("RectangleShape2D_66tng")
